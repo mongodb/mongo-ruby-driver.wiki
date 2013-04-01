@@ -10,9 +10,9 @@ These data are available at: [zips.json](http://media.mongodb.org/zips.json).
 
 ## Requirements
 
-[MongoDB](http://www.mongodb.org/downloads), version 2.4.1 or later.
+[MongoDB](http://www.mongodb.org/downloads), version 2.2.0 or later.
 [Ruby MongoDB Driver](https://github.com/mongodb/mongo-ruby-driver),
-version 1.8.4 or later. Ruby, version 1.9.3 or later.
+version 1.7.0 or later. Ruby, version 1.8.7 or later.
 
 Let’s check if everything is installed.
 
