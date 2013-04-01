@@ -1,6 +1,7 @@
 ## Basic Features
 * [[Tutorial]]
 * [[Examples]]
+* [[Aggregation Framework Examples]]
 * [[Web Examples]]
 * [[FAQ]]
 
