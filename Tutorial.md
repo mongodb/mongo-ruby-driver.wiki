@@ -57,8 +57,8 @@ A MongoClient instance represents a connection to MongoDB.
 mongo_client = MongoClient.new("localhost", 27017)
 ```
 
-The driver will send a getlasterror command after every write to ensure that the write succeeded by default. 
-Prior to version 1.8 of the driver, writes were not acknowledged by default and it was necessary to explicitly specify the option ':safe => true' for write confirmation.  This is no longer the case.  
+The driver will send a getlasterror command after every write to ensure that the write succeeded by default.
+Prior to version 1.8 of the driver, writes were not acknowledged by default and it was necessary to explicitly specify the option ':safe => true' for write confirmation.  This is no longer the case.
 
 You can optionally specify the MongoDB server address and port when connecting. The following example shows three ways to connect to the local machine:
 
@@ -368,7 +368,8 @@ To specify complex indexes or a descending index you need to use a slightly more
 
 ```ruby
 # Explicit "ascending"
-coll.create_index([["i", Mongo::ASCENDING]])
+coll.create_index([["i", Mongo::ASCENDING]]) # ruby 1.8
+coll.create_index(:i => Mongo::ASCENDING) # ruby 1.9 and greater
 ```
 
 Use the explain method on the cursor to show how MongoDB will run the query.
@@ -394,7 +395,11 @@ coll.index_information
 First, create the index on a field containing long-lat values:
 
 ```ruby
+# ruby 1.8
 people.create_index([["loc", Mongo::GEO2D]])
+
+# ruby 1.9 and greater
+people.create_index(:loc => Mongo::GEO2D)
 ```
 
 Then get a list of the twenty locations nearest to the point 50, 50:
