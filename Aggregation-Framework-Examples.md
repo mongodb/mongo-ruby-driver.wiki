@@ -1,12 +1,11 @@
 # Aggregation Framework Examples
 
 This document provides a number of practical examples that display the
-capabilities of the aggregation framework. All examples use a publicly
-available data set of all zipcodes and populations in the United
-States.
+capabilities of the aggregation framework.
 
-These data are available at: [zips.json](http://media.mongodb.org/zips.json).
-
+The first set of examples uses a publicly available data set of all
+zipcodes and populations in the United States. These data are
+available at: [zips.json](http://media.mongodb.org/zips.json).
 
 ## Requirements
 
@@ -60,7 +59,7 @@ In these documents:
 
 ### States with Populations Over 10 Million
 
-To return all states with a population greater than 10 million, use
+To get all states with a population greater than 10 million, use
 the following aggregation pipeline:
 
 ```ruby
@@ -103,15 +102,14 @@ creates a separate document, for example:
 The `total_pop` field uses the `$sum` aggregation function
 to sum the values of all `pop` fields in the source documents.
 
-The `$group` process pipes created documents to the `$match` process,
-which filters documents so that the only documents that remain are
-those where the value of `total_pop` is greater than or equal to 10
-million.
+Documents created by `$group` are piped to the `$match` pipeline
+operator. It returns the documents with the value of `total_pop` field
+greater than or equal to 10 million.
 
 
 ### Average City Population by State
 
-To return the first three states with the greatest average population
+To get the first three states with the greatest average population
 per city, use the following aggregation:
 
 ```ruby
@@ -150,14 +148,14 @@ documents:
 {"_id"=>"FL", "avg_city_pop"=>27942.29805615551}
 ```
 
-The `$sort` operator pipes these documents sorted by the
-`avg_city_pop` field in descending order the `$limit` operator,
-which outputs the first 3 documents.
+These documents are sorted by the `avg_city_pop` field in descending order.
+Finally, the `$limit` pipeline operator returns the first 3 documents
+from the sorted set.
 
 
 ### Largest and Smallest Cities by State
 
-To return the smallest and largest cities by population for each
+To get the smallest and largest cities by population for each
 state, use the following aggregate pipeline:
 
 ```ruby
@@ -188,14 +186,14 @@ The sample document created at this stage looks like:
 ```
 
 *Note*: To preserve the values of the `state` and `city` fields
-for use later in pipeline we specify the value of `_id`
+for later use in the pipeline we specify the value of `_id`
 as a nested document which contains both values.
 
 The second `$group` operator groups the documents by the value of
 `_id.state`.
 
 The sorting order is preserved within grouped documents.
-Hence, `$first` operators return name of the city with
+So, `$first` operators return name of the city with
 the smallest population and the city population.
 The `$last` operators return the city name with the
 biggest population and the city population.
@@ -256,7 +254,7 @@ looks like:
 ```
 
 The `$unwind` operator creates one document for every member of
-*names* array. For example, the above document is unwind into three
+*names* array. For example, the above document is unwinded into three
 documents:
 
 ```ruby
