@@ -10,9 +10,9 @@ These data are available at: [zips.json](http://media.mongodb.org/zips.json).
 
 ## Requirements
 
-[MongoDB](http://www.mongodb.org/downloads), version 2.2.0 or later.
+[MongoDB](http://www.mongodb.org/downloads), version 2.4.1 or later.
 [Ruby MongoDB Driver](https://github.com/mongodb/mongo-ruby-driver),
-version 1.7.0 or later. Ruby, version 1.8.7 or later.
+version 1.8.4 or later. Ruby, version 1.9.3 or later.
 
 Let’s check if everything is installed.
 
@@ -35,7 +35,7 @@ coll.count     #=> should return 29467
 coll.find_one
 ```
 
-## Aggregations using the Zip Code Data Set
+## Aggregations using the Zip Codes Data Set
 
 Each document in this collection has the following form:
 
@@ -58,7 +58,7 @@ In these documents:
 * The `loc` field holds the location as a `[latitude, longitude]` array.
 
 
-## States with Populations Over 10 Million
+### States with Populations Over 10 Million
 
 To return all states with a population greater than 10 million, use
 the following aggregation pipeline:
@@ -86,7 +86,8 @@ The above aggregation pipeline is build from two pipeline operators:
 
 The `$group` pipeline operator requires `_id` field where we specify
 grouping; remaining fields specify how to generate composite value and
-must use one of the group aggregation functions:
+must use one of
+[the group aggregation functions](http://docs.mongodb.org/manual/reference/aggregation/#group-operators):
 `$addToSet`, `$first`, `$last`, `$max`, `$min`, `$avg`, `$push`, `$sum`.
 The `$match` pipeline operator syntax is the same as
 the [read operation](http://docs.mongodb.org/manual/core/read-operations/)
@@ -108,7 +109,7 @@ those where the value of `total_pop` is greater than or equal to 10
 million.
 
 
-## Average City Population by State
+### Average City Population by State
 
 To return the first three states with the greatest average population
 per city, use the following aggregation:
@@ -139,6 +140,9 @@ The first `$group` operator creates the following documents:
 {"_id"=>{"state"=>"WY", "city"=>"Smoot"}, "pop"=>414}
 ```
 
+Note, that the `$group` operator can’t use nested documents
+except the `_id` field.
+
 The second `$group` uses these documents to create the following
 documents:
 
@@ -151,47 +155,65 @@ The `$sort` operator pipes these documents sorted by the
 which outputs the first 3 documents.
 
 
-## Largest and Smallest Cities by State
+### Largest and Smallest Cities by State
 
 To return the smallest and largest cities by population for each
-state, use the following aggregation operation:
+state, use the following aggregate pipeline:
 
 ```ruby
 puts coll.aggregate([
   {"$group" => {_id: {state: "$state", city: "$city"}, pop: {"$sum" => "$pop"}}},
   {"$sort" => {pop: 1}},
   {"$group" => {
-                 _id: "$_id.state",
-       smallest_city: {"$first" => "$_id.city"}, smallest_pop: {"$first" => "$pop"},
-        biggest_city: { "$last" => "$_id.city"},  biggest_pop: { "$last" => "$pop"}
+                _id: "$_id.state",
+      smallest_city: {"$first" => "$_id.city"},
+       smallest_pop: {"$first" => "$pop"},
+       biggest_city: { "$last" => "$_id.city"},
+        biggest_pop: { "$last" => "$pop"}
     }
   }
 ])
 ```
 
-Four sample documents created by pipeline operators:
+The first `$group` operator creates a new document for every
+combination of the `state` and `city` fields from the source
+documents. Each document created at this stage has the field `pop`
+which is set to the value computed by the `$sum` operator.
+It sums the values of the `pop` field in the grouped documents.
+
+The sample document created at this stage looks like:
 
 ```ruby
 {"_id"=>{"state"=>"AL", "city"=>"Cottondale"}, "pop"=>4727}
-{"_id"=>{"state"=>"MD", "city"=>"Rosedale"}, "pop"=>24835}
-{"_id"=>{"state"=>"MN", "city"=>"Steen"}, "pop"=>526}
-{"_id"=>{"state"=>"CT", "city"=>"Torrington"}, "pop"=>33969}
+```
 
-{"_id"=>{"state"=>"TX", "city"=>"Houston"}, "pop"=>2095918}
-{"_id"=>{"state"=>"CA", "city"=>"Los Angeles"}, "pop"=>2102295}
-{"_id"=>{"state"=>"NY", "city"=>"Brooklyn"}, "pop"=>2300504}
-{"_id"=>{"state"=>"IL", "city"=>"Chicago"}, "pop"=>2452177}
+*Note*: To preserve the values of the `state` and `city` fields
+for use later in pipeline we specify the value of `_id`
+as a nested document which contains both values.
 
-{"_id"=>"RI", "smallest_city"=>"Clayville", "smallest_pop"=>45, "biggest_city"=>"Cranston", "biggest_pop"=>176404}
-{"_id"=>"OH", "smallest_city"=>"Isle Saint Georg", "smallest_pop"=>38, "biggest_city"=>"Cleveland", "biggest_pop"=>536759}
-{"_id"=>"MD", "smallest_city"=>"Annapolis Juncti", "smallest_pop"=>32, "biggest_city"=>"Baltimore", "biggest_pop"=>733081}
-{"_id"=>"NH", "smallest_city"=>"West Nottingham", "smallest_pop"=>27, "biggest_city"=>"Manchester", "biggest_pop"=>106452}
+The second `$group` operator groups the documents by the value of
+`_id.state`.
+
+The sorting order is preserved within grouped documents.
+Hence, `$first` operators return name of the city with
+the smallest population and the city population.
+The `$last` operators return the city name with the
+biggest population and the city population.
+
+The sample document created at this stage looks like:
+
+```ruby
+{
+  "_id"=>"OH",
+  "smallest_city" => "Isle Saint Georg", "smallest_pop" =>     38,
+  "biggest_city"  =>        "Cleveland", "biggest_pop"  => 536759
+}
 
 ```
 
-## $unwidning data
+## Unwinding data in the Name Days Data Set
 
-To run the examples below you need the data set
+To run the examples below you need this data set:
 [name_days.json](https://raw.github.com/wbzyl/mongo-ruby-driver-wiki/master/data/name_days.json).
 
 Use *mongoimport* to import this data set into MongoDB:
@@ -205,18 +227,20 @@ After import, the collection *cal*  should contain
 
 ```json
 {
-   "date" : { "day" : 1, "month" : 1 },
-  "names" : [ "Mieszka", "Mieczysława", "Marii" ]
+  "date" : {"day": 1, "month": 1},
+  "names": ["Mieszka", "Mieczysława", "Marii"]
 }
 ```
 
 ### The 6 most common name days
 
-The following aggregation do this:
+The following aggregation pipeline computes this:
 
 ```ruby
+coll = db.collection("cal") # switch collection
+
 puts coll.aggregate([
-  {"$project" => { names: 1, _id: 0 }},
+  {"$project" => {names: 1, _id: 0}},
   {"$unwind" => "$names" },
   {"$group" => {_id: "$names", count: {"$sum" => 1}}},
   {"$sort" => {count: -1}},
@@ -224,7 +248,35 @@ puts coll.aggregate([
 ])
 ```
 
-The above aggregation pipeline yields:
+The sample document created by the `$project` pipeline operator
+looks like:
+
+```ruby
+{"names"=>["Sylwestra", "Melanii", "Mariusza"]}
+```
+
+The `$unwind` operator creates one document for every member of
+*names* array. For example, the above document is unwind into three
+documents:
+
+```ruby
+{"names"=>"Sylwestra"}
+{"names"=>"Melanii"}
+{"names"=>"Mariusza"}
+```
+
+These documents are grouped by the `names` field and the documents
+in each group are counted by the `$sum` operator.
+
+The sample document created at this stage looks like:
+
+```ruby
+{"_id"=>"Jacka", "count"=>4}
+```
+
+Finally, the `$sort` operator sorts these documents by the
+`count` field in descending order, and  the `$limit` operator
+outputs the first 6 documents:
 
 ```ruby
 {"_id"=>"Jana",       "count"=>21}
@@ -237,16 +289,20 @@ The above aggregation pipeline yields:
 
 ### Pivot date ↺ names
 
-We want to pivot the data to create a set of name days grouped by
-names or, in other words, to convert the original (first) documents
-into format of the second document:
+We want to pivot the *name_days.json* data set.
+Precisely, we want to convert documents from this format:
 
 ```ruby
 { "date"=>{"day"=>1, "month"=>1}, "names"=>["Mieszka", "Mieczysława", "Marii"] }
+```
+
+into this format:
+
+```ruby
 { "name"=>"Mateusza", "dates"=>[{"day"=>13, "month"=>11}, {"day"=>21, "month"=>9}]}
 ```
 
-The following aggregation does the trick:
+The following aggregation pipeline does the trick:
 
 ```ruby
 puts coll.aggregate([
@@ -258,24 +314,44 @@ puts coll.aggregate([
 ])
 ```
 
-`$addToSet` could be replaced with `$push`?
+The sample document created by the unwinding stage looks like:
+
+```ruby
+{"names"=>"Eugeniusza", "date"=>{"day"=>30, "month"=>12}}
+```
+
+The `$group` pipeline operator groups these documents by the `names`
+field. The `$addToSet` operator returns an array of all unique values
+of the `date` field found in the set of grouped documents.
+The sample document created at this stage of the pipeline looks like:
+
+```ruby
+{"_id"=>"Maksymiliana", "dates"=>[{"day"=>12, "month"=>10}, {"day"=>14, "month"=>8}]}
+```
+
+In the last two stages we sort and reshape these documents to the
+requested format:
+
+```ruby
+{"dates"=>[{"day"=>11, "month"=>8}, {"day"=>24, "month"=>5}], "name"=>"Zuzanny"}
+```
 
 
-# Quiz
+## Quiz
 
-1\. What is the result of running this empty aggregate:
+1\. What is the result of running the empty aggregation pipeline:
 
 ```ruby
 coll.aggregate([])
 ```
 
-2\. The aggregation below computes `248_690_240`.
-What does this number means?
+2\. For the *zipcodes* collection, the aggregation below computes
+`248_690_240`. What does this number mean?
 
 
 ```ruby
-puts coll.aggregate([ {"$group" => {_id: 0, total_pop: {"$sum" => "$pop"}}} ])
-#=> {"_id"=>0, "total_pop"=>248690240}
+puts coll.aggregate([ {"$group" => {_id: 0, sum: {"$sum" => "$pop"}}} ])
+#=> {"_id"=>0, "sum"=>248690240}
 ```
 
-3\. How many different names is in the *cal* collection?
+3\. How many different names are in the *cal* collection?
