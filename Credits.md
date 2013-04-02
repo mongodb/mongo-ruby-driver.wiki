@@ -121,3 +121,7 @@ Mislav Marohnić
 Alex Stupka
 
 * Replica set port bug
+
+Wlodek Bzyl
+
+* Aggregation Framework tutorial and examples
