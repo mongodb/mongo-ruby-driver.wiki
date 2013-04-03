@@ -3,9 +3,11 @@
 This document provides a number of practical examples that display the
 capabilities of the aggregation framework.
 
-The first set of examples uses a publicly available data set of all
-zipcodes and populations in the United States. These data are
-available at: [zips.json](http://media.mongodb.org/zips.json).
+The [_Aggregations using the Zip Codes Data Set_](http://docs.mongodb.org/manual/tutorial/aggregation-examples/#aggregations-using-the-zip-code-data-set)
+examples uses a publicly available data set of all zipcodes and
+populations in the United States. These data are available at:
+[zips.json](http://media.mongodb.org/zips.json).
+
 
 ## Requirements
 
@@ -212,7 +214,7 @@ The sample document created at this stage looks like:
 ## Unwinding data in the Name Days Data Set
 
 To run the examples below you need this data set:
-[name_days.json](https://raw.github.com/wbzyl/mongo-ruby-driver-wiki/master/data/name_days.json).
+[name_days.json](https://raw.github.com/wiki/mongodb/mongo-ruby-driver/data/name_days.json).
 
 Use *mongoimport* to import this data set into MongoDB:
 
