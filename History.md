@@ -1,5 +1,16 @@
 # MongoDB Ruby Driver History
 
+### 1.8.5
+2013-04-10
+
+* OrderedHash#Clone is always shallow (RUBY-535)
+* Removed test files from gemspec temporarily as they cannot be run (RUBY-570)
+* Fix for running commands against mongos <2.2 (RUBY-574)
+* Fix for max bson size / max message size (RUBY-568)
+* Fix internal handling of seeds for sharded clusters (RUBY-573)
+* Fix for replica set authentication not working (RUBY-572)
+* Start testing authentication (removed outdated tests)
+
 ### 1.8.4
 2013-03-26
 
