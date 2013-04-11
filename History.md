@@ -9,7 +9,7 @@
 * Fix for max bson size / max message size (RUBY-568)
 * Fix internal handling of seeds for sharded clusters (RUBY-573)
 * Fix for replica set authentication not working (RUBY-572)
-* Start testing authentication (removed outdated tests)
+* Improved authentication test suite and removed outdated tests.
 
 ### 1.8.4
 2013-03-26
@@ -53,10 +53,6 @@
 
 * Fix for thread affinity not using the max socket pool size (RUBY-532)
 * Fix for meta operator failure on older versions of MongoDB (RUBY-525)
-
-### 1.8.1 (pulled)
-2013-01-03
-
 * Support sending $readPreference to mongos
 * Fix thread leaks in MongoReplicaSetClient (Chris Heald)
 * Java extension cleanup
