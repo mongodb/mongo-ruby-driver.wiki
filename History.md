@@ -6,7 +6,7 @@
 * added support for batch insert over multiple messages (RUBY-533)
 * added support for delegated authentication (RUBY-577)
 * added support for SSL certificate validation (RUBY-565)
-* added support for auth params in MongoReplicaSetClient::from_uri (RUBY-606)
+* fixed issue with support for auth params the URI parser (RUBY-606)
 * fixed apache 2.0 license compliance (RUBY-615)
 * removed 3rd-party encoding helpers (RUBY-618)
 * fixed bson c-extension bugs (RUBY-611, RUBY-612)
