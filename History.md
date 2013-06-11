@@ -1,6 +1,6 @@
 # MongoDB Ruby Driver History
 
-### [1.9.0](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.8.6%22+and+project+%3D+%22Ruby+Driver%22)
+### [1.9.0](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.9.0%22+and+project+%3D+%22Ruby+Driver%22)
 Released: 2013-06-11
 
 * added support for batch insert over multiple messages (RUBY-533)
