@@ -1,7 +1,7 @@
 # MongoDB Ruby Driver History
 
-### 1.9.0
-2013-06-11
+### [1.9.0](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.8.6%22+and+project+%3D+%22Ruby+Driver%22)
+Released: 2013-06-11
 
 * added support for batch insert over multiple messages (RUBY-533)
 * added support for delegated authentication (RUBY-577)
@@ -13,18 +13,18 @@
 * removed 3rd-party encoding helpers (RUBY-618)
 * clean-up and preparation for moving 1.x series driver into maintenance mode (RUBY-590)
 
-### 1.8.6
-2013-05-16
+### [1.8.6](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.8.6%22+and+project+%3D+%22Ruby+Driver%22)
+Released: 2013-05-16
 
 * fixed concurrency issue in PoolManager#connect_to_members (RUBY-578)
-* fixed replica set :nearest read preference (RUBY-607)		
+* fixed replica set :nearest read preference (RUBY-607)   
 * fixed replica/sharded client reconnection errors (RUBY-579)
-* fixed ShardingPoolManager::check_connection_health not supporting authentication (RUBY-560)	
+* fixed ShardingPoolManager::check_connection_health not supporting authentication (RUBY-560) 
 * fixed testing Error when running tests from gem (RUBY-584)
 * setup Code/CI for tests requiring authentication (RUBY-583)
 
-### 1.8.5
-2013-04-10
+### [1.8.5](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.8.5%22+and+project+%3D+%22Ruby+Driver%22)
+Released: 2013-04-10
 
 * OrderedHash#Clone is always shallow (RUBY-535)
 * Removed test files from gemspec temporarily as they cannot be run (RUBY-570)
@@ -34,34 +34,34 @@
 * Fix for replica set authentication not working (RUBY-572)
 * Improved authentication test suite and removed outdated tests.
 
-### 1.8.4
-2013-03-26
+### [1.8.4](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.8.4%22+and+project+%3D+%22Ruby+Driver%22)
+Released: 2013-03-26
 
 * Support for MongoDB 2.4 and all changes from 1.8.4.rc0 are in this release.
 * Fixed warning during C extension compilation (RUBY-567)
 
 ### 1.8.4.rc0
-2013-03-19
+Released: 2013-03-19
 
 * Improvements to connection pool pinning behavior when change read preferences (RUBY-475)
 * Explicit exception is now raised on attempts to authenticate multiple users to the same database (RUBY-529)
 * Support for new MongoDB 2.4 index types (RUBY-564)
 * Resolved an issue where Collection#drop caused a fetch of all namespaces, deprecated DB#strict (RUBY-537)
 
-### 1.8.3
-2013-03-04
+### [1.8.3](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.8.3%22+and+project+%3D+%22Ruby+Driver%22)
+Released: 2013-03-04
 
 * All changes from 1.8.3.rc0 and 1.8.3.rc1 are in this release.
 * Fix so that batch size is applied to initial query (RUBY-558)
 
 ### 1.8.3.rc1
-2013-02-27
+Released: 2013-02-27
 
 * Fixes for replica set routing of OP_KILL_CURSORS and OP_GET_MORE
 * Replica set tests now use 3 members and no arbiters
 
 ### 1.8.3.rc0
-2013-02-14
+Released: 2013-02-14
 
 * Added cryptographic signature to all gems, [install with `-P` option](http://docs.rubygems.org/read/chapter/21) (RUBY-538)
 * Support for object_id.to_s in the BSON C extension (@jeem)
@@ -71,8 +71,8 @@
 * Fixed potential thread dead-locking in Pool#checkin (RUBY-556)
 * Fixed thread-safety issues in the BSON extension for JRuby (RUBY-554)
 
-### 1.8.2
-2013-01-17
+### [1.8.2](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.8.2%22+and+project+%3D+%22Ruby+Driver%22)
+Released: 2013-01-17
 
 * Fix for thread affinity not using the max socket pool size (RUBY-532)
 * Fix for meta operator failure on older versions of MongoDB (RUBY-525)
@@ -83,8 +83,8 @@
 * Support read preference for various commands (Nelson Elhage)
 * Added UNIX socket support (thanks to @vpereira for initial contribution)
 
-### 1.8.0
-2012-11-27
+### [1.8.0](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.8.0%22+and+project+%3D+%22Ruby+Driver%22)
+Released: 2012-11-27
 
 * New top level class Mongo::MongoClient acknowledges writes by default
 * New top level class Mongo::ReplSetClient acknowledges writes by default
@@ -102,12 +102,12 @@
 
 
 ### 1.7.1
-2012-11-16
+Released: 2012-11-16
 
 * Adding a fix for an issue that was breaking replica set connections when utilizing database authentication.
 
 ### 1.7.0
-2012-08-20
+Released: 2012-08-20
 
 * Added testing and full support for MongoDB 2.1 & 2.2
 * Added Aggregation Framework helper method
@@ -117,13 +117,13 @@
 * Fixed bug which attempted to close cursors on wrong replica set member
 
 ### 1.6.4
-2012-06-06
+Released: 2012-06-06
 
 * Added ability to declare sort ordering via an ordered hash
 * Addresses major compatability issue with mongoid created by v1.6.3
 
 ### 1.6.3
-2012-06-05
+Released: 2012-06-05
 
 * Performance measurements and enhancements (especially for C-extensions)
 * Bug fixes for checking strings with non UTF-8 forced or implied encodings
@@ -137,7 +137,7 @@
 * Various documentation improvements (tutorials, sorting, links)
 
 ### 1.6.2
-2012-04-05
+Released: 2012-04-05
 
 * Implements socket timeouts via non-blocking IO instead of Timeout module
 which should greatly increase performance in highly threaded applications
@@ -147,7 +147,7 @@ which should greatly increase performance in highly threaded applications
 * Test output cleanup (...)s unless failure occurs
 
 ### 1.6.1
-2012-03-07
+Released: 2012-03-07
 
 * Added thread affinity to Mongo::Pool
 * Added deploy tasks
@@ -155,7 +155,7 @@ which should greatly increase performance in highly threaded applications
 * Logging warning message is only displayed for level :debug
 
 ### 1.6.0
-2012-02-22
+Released: 2012-02-22
 
 * Added Gemfile
 * ReplSetConnection seed format is now array of 'host:port' strings
@@ -170,21 +170,21 @@ which should greatly increase performance in highly threaded applications
 * Support for keeping limited versions of files using GridFS (VvanGemert)
 
 ### 1.5.2
-2011-12-13
+Released: 2011-12-13
 
 * Lots of fixes for replica set connection edge cases.
 * Set default op_timeout and connect_timeout to 30 seconds.
 * Support GeoHaystack indexing.
 
 ### 1.5.1
-2011-11-29
+Released: 2011-11-29
 
 Release due to corrupted gemspec. This was a bug having
 to do with rubygems. Apparently, gems must still be
 built with Ruby 1.8.
 
 ### 1.5.0
-2011-11-28
+Released: 2011-11-28
 
 This releases fixes bugs introduced in 1.4.0 and 1.4.1 that
 were introduced as a result of adding replica set refresh modes.
@@ -203,12 +203,12 @@ release will allow you to specify where commands can be sent.
 You can see the remaining issues at https://jira.mongodb.org/secure/ReleaseNote.jspa?projectId=10005&version=10992
 
 ### 1.5.0.rc0
-2011-11-18
+Released: 2011-11-18
 
 Fix bugs associated with replica set refresh.
 
 ### 1.4.1
-2011-10-17
+Released: 2011-10-17
 
 If you're using 1.4.0, this is a necessary upgrade.
 
@@ -218,7 +218,7 @@ If you're using 1.4.0, this is a necessary upgrade.
 even if a refresh is triggered.
 
 ### 1.4.0
-2011-9-19
+Released: 2011-9-19
 
 * Attempt to automatically refresh internal replica set state using ReplSetConnection#refresh.
 * Two automated refresh modes: :async and :sync. Automated refresh can also be disabled.
@@ -236,7 +236,7 @@ even if a refresh is triggered.
 * Lots of bug fixes and code cleanup.
 
 ### 1.3.1
-2011-5-10
+Released: 2011-5-10
 
 * Fix GridIO#gets infinite loop error (Ryan McGeary)
 * Fix BSON::OrderedHash#reject! leaving keys with null values (rpt. by Ben Poweski)
@@ -255,7 +255,7 @@ even if a refresh is triggered.
 * Minor doc fixes.
 
 ### 1.3.0
-2011-4-04
+Released: 2011-4-04
 
 * Add option to set timeouts on socket read calls using the
   Mongo::Connection :op_timeout option.
@@ -274,7 +274,7 @@ even if a refresh is triggered.
 * Various bug fixes thanks to Datanoise, Hongli Lai, and Mauro Pompilio
 
 ### 1.2.4
-2011-2-23
+Released: 2011-2-23
 
 * Fix the exception message shown when there's an IOError (Mauro Pompilio)
 * Another update to map-reduce docs for v1.8. Note that if you use the new
@@ -282,31 +282,31 @@ even if a refresh is triggered.
   `:raw => true`.
 
 ### 1.2.3
-2011-2-22
+Released: 2011-2-22
 
 * Update docs for map-reduce command
 * Minor doc fix
 
 ### 1.2.2
-2011-2-15
+Released: 2011-2-15
 
 * Improved replica set failover for edge case.
 * Fix for REE on OSX (Hongli Lai)
 
 ### 1.2.1
-2011-1-18
+Released: 2011-1-18
 
 * Enable authentication with connection pooling.
 * Allow custom logging with Connection#instrument (CodeMonkeySteve)
 * Minor fixes and doc improvements.
 
 ### 1.2.0
-2011-1-18
+Released: 2011-1-18
 
 * Some minor improvements. See commit history.
 
 ### 1.2.rc0
-2011-1-5
+Released: 2011-1-5
 
 Lots of cleanup and minor bug fixes.
 * Issues resolved: http://jira.mongodb.org/browse/RUBY/fixforversion/10222
@@ -314,7 +314,7 @@ Lots of cleanup and minor bug fixes.
 * Platform gem for JRuby bson.
 
 ### 1.1.5
-2010-12-15
+Released: 2010-12-15
 
 * ReplSetConnection class. This must be used for replica set connections from
   now on. You can still use Connection.multi, but that method has been deprecated.
@@ -323,13 +323,13 @@ Lots of cleanup and minor bug fixes.
 * Several bug fixes. See the commit history for details.
 
 ### 1.1.4
-2010-11-30
+Released: 2010-11-30
 
 * Important connection failure fix.
 * ObjectId#to_s optimization (David Cuadrado).
 
 ### 1.1.3
-2010-11-29
+Released: 2010-11-29
 
 * Distributed reads for replica set secondaries. See /docs/examples/replica_set.rb and
   http://api.mongodb.org/ruby/current/file.REPLICA_SETS.html for details.
@@ -341,7 +341,7 @@ Lots of cleanup and minor bug fixes.
 * Numerous tweaks and bug fixes.
 
 ### 1.1.2
-2010-11-4
+Released: 2010-11-4
 
 * Two critical fixes to automated failover and replica sets.
 * Bug passing :timeout to Cursor.
@@ -350,51 +350,51 @@ Lots of cleanup and minor bug fixes.
 * Misc. reorganization of project and docs.
 
 ### 1.1.1
-2010-10-14
+Released: 2010-10-14
 
 * Several critical JRuby bug fixes
 * Fixes for JRuby in 1.9 mode
 * Check keys and move id only when necessary for JRuby encoder
 
 ## 1.1
-2010-10-4
+Released: 2010-10-4
 
 * Official JRuby support via Java extensions for BSON (beta)
 * Connection#lock! and Connection#unlock! for easy fsync lock
 * Note: BSON::Code is no longer a subclass of String.
 
 ### 1.0.9
-2010-9-20
+Released: 2010-9-20
 
 * Significant performance improvements (with a lot of help from Hongli Lai)
 
 ### 1.0.8
-2010-8-27
+Released: 2010-8-27
 
 * Cursor#rewind! and more consistent Cursor Enumerable behavior
 * Deprecated ObjectID for ObjectId
 * Numerous minor bug fixes.
 
 ### 1.0.7
-2010-8-4
+Released: 2010-8-4
 
 * A few minor test/doc fixes.
 * Better tests for replica sets and replication acknowledgment.
 * Deprecated DB#error and DB#last_status
 
 ### 1.0.6
-2010-7-26
+Released: 2010-7-26
 
 * Replica set support.
 * Collection#map_reduce bug fix.
 
 ### 1.0.5 
-2010-7-13
+Released: 2010-7-13
 
 * Fix for bug introduced in 1.0.4.
 
 ### 1.0.4
-2010-7-13
+Released: 2010-7-13
 
 * Removed deprecated
   * Cursor admin option
@@ -412,13 +412,13 @@ Lots of cleanup and minor bug fixes.
 * Lots of minor improvements. See commits.
 
 ### 1.0.3
-2010-6-15
+Released: 2010-6-15
 
 * Optimiztion for BSON::OrderedHash
 * Some important fixes.
 
 ### 1.0.2
-2010-6-5
+Released: 2010-6-5
 
 This is a minor release for fixing an incompatibility with MongoDB v1.5.2
 
@@ -428,7 +428,7 @@ This is a minor release for fixing an incompatibility with MongoDB v1.5.2
 * Various bug fixes.
 
 ### 1.0.1
-2010-5-7
+Released: 2010-5-7
 
 * set Encoding.default_internal
 * DEPRECATE JavaScript string on Collection#find. You now must specify $where explicitly.
@@ -437,8 +437,8 @@ This is a minor release for fixing an incompatibility with MongoDB v1.5.2
 * Support for $slice
 * Namespaced OrderedHash under BSON (sleverbor)
 
-## 1.0
-2010-4-29
+### 1.0
+Released: 2010-4-29
 Note: if upgrading from versions prior to 0.20, be sure to upgrade
 to 0.20 before upgrading to 1.0.
 
@@ -451,12 +451,12 @@ to 0.20 before upgrading to 1.0.
 * Removed deprecated Grid#put syntax; no longer requires a filename.
 
 ### 0.20.1
-2010-4-7
+Released: 2010-4-7
 
 * Added bson gem dependency.
 
 ### 0.20
-2010-4-7
+Released: 2010-4-7
 
 If upgrading from a previous version of the Ruby driver, please read these notes carefully,
 along with the 0.20_UPGRADE doc.
@@ -493,6 +493,6 @@ along with the 0.20_UPGRADE doc.
     * MinKey and MaxKey
   * Extensions compile on Rubinius (Chuck Remes).
 
-## Prior to 0.20
+### Prior to v0.20
 
 See git revisions.
