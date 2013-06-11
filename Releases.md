@@ -67,8 +67,8 @@ Before each relese to Rubygems.org, the following steps will be taken:
 14. Announce release on mongodb-user and mongodb-dev.
 
 ## Rake Deploy Tasks
-1. rake deploy:change_version[x.x.x]
-2. rake deploy:git_prepare
-3. rake deploy:git_push
-4. rake deploy:gem_build
-5. rake deploy:gem_push
+1. rake deploy:version[x.x.x]
+2. rake deploy:git
+3. rake deploy:package
+4. Switch to JRuby and manually build the bson gem for java platform
+5. rake deploy:release
