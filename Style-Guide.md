@@ -5,7 +5,7 @@ To check for style guide violations, you can run `rake quality` or `rspec` for a
 
 ### RSpec
 
-Do not use instance variables in specs, use let instead. Instance variables cause tests to have an order dependency in some cases where before(:all) is used, either intentionally or not. let ensures that each example block has a fresh copy of the object being tested. Thus we can run RSpec with --order random and not get any surprises.
+Do not use instance variables in specs, use `let` instead. Instance variables cause tests to have an order dependency in some cases where `before(:all)` is used, either intentionally or not. let ensures that each example block has a fresh copy of the object being tested. Thus we can run RSpec with --order random and not get any surprises.
 
 ```ruby
 # do:
@@ -33,7 +33,7 @@ module BSON
 end
 ```
 
-Use described_class for instantiating the class under test, not a reference to the object itself. This makes refactoring much easier if you are to change the class namespace, name, etc, as only the describe block of the test needs to change. This also makes shared examples easier to write.
+Use `described_class` for instantiating the class under test, not a reference to the object itself. This makes refactoring much easier if you are to change the class namespace, name, etc, as only the describe block of the test needs to change. This also makes shared examples easier to write.
 
 ```ruby
 # do:
@@ -47,7 +47,7 @@ let(:binary) do
 end
 ```
 
-Do not use should anymore, this will be deprecated and removed as it pollutes Ruby's core Object class. Use expect/to instead. 
+Do not use `should` anymore, this will be deprecated and removed as it pollutes Ruby's core Object class. Use `expect`/`to` instead. 
 
 ```ruby
 # do:
@@ -59,7 +59,7 @@ something.should eq(something)
 lambda { something.method }.should raise_error
 ```
 
-Do not use == as a method for testing equality, use eq() instead. == Causes ruby errors to be logged with "return value of blah is not used." You can run rspec with warnings turned on via ruby -W -S rspec.
+Do not use `==` as a method for testing equality, use `eq()` instead. `==` Causes ruby errors to be logged with "return value of blah is not used." You can run rspec with warnings turned on via `ruby -W -S rspec`.
 
 ```ruby
 # do:
@@ -118,7 +118,7 @@ it "should return nil" do
 end
 ```
 
-Use describe for testing methods/constants, with the prefix # for instance methods, . for class methods, and :: for constants. context should be used inside describe blocks to set up conditions. This keeps the language inline with what is being tested. "We describe the behaviour of a method, that within a certain context has an expectation".
+Use `describe` for testing methods/constants, with the prefix `#` for instance methods, `.` for class methods, and `::` for constants. `context` should be used inside describe blocks to set up conditions. This keeps the language inline with what is being tested. "We describe the behaviour of a method, that within a certain context has an expectation".
 
 ```ruby
 Example:
