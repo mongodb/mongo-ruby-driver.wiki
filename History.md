@@ -1,5 +1,15 @@
 # MongoDB Ruby Driver History
 
+### 1.9.0
+2013-06-11
+
+* added support for batch insert over multiple messages (RUBY-533)
+* added support for delegated authentication (RUBY-577)
+* added support for SSL certificate validation (RUBY-565)
+* added support for auth params in MongoReplicaSetClient::from_uri (RUBY-606)
+* fixed apache 2.0 license compliance
+* removed 3rd party encoding helpers
+
 ### 1.8.6
 2013-05-16
 
