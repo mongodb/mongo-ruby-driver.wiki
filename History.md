@@ -8,9 +8,9 @@
 * added support for SSL certificate validation (RUBY-565)
 * fixed issue with support for auth params the URI parser (RUBY-606)
 * fixed apache 2.0 license compliance (RUBY-615)
-* removed 3rd-party encoding helpers (RUBY-618)
 * fixed bson c-extension bugs (RUBY-611, RUBY-612)
 * removed unnecessary log noise when running with warnings enabled (RUBY-620)
+* removed 3rd-party encoding helpers (RUBY-618)
 * clean-up and preparation for moving 1.x series driver into maintenance mode (RUBY-590)
 
 ### 1.8.6
