@@ -9,7 +9,7 @@
 * added support for auth params in MongoReplicaSetClient::from_uri (RUBY-606)
 * fixed apache 2.0 license compliance (RUBY-615)
 * removed 3rd-party encoding helpers (RUBY-618)
-* resolved bson c-extension bug fixes (RUBY-611, RUBY-612)
+* fixed bson c-extension bugs (RUBY-611, RUBY-612)
 * removed unnecessary log noise when running with warnings enabled (RUBY-620)
 * clean-up and preparation for moving 1.x series driver into maintenance mode (RUBY-590)
 
