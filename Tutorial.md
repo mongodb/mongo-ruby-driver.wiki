@@ -24,7 +24,7 @@ For optimum performance, install the bson\_ext gem:
 gem install bson_ext
 ```
 
-After installing, you may want to look at the [examples](http://github.com/mongodb/mongo-ruby-driver/tree/master/examples) directory included in the source distribution. These examples walk through some of the basics of using the Ruby driver.
+After installing, you may want to look at the [[examples]] directory included in the source distribution. These examples walk through some of the basics of using the Ruby driver.
 
 ## Getting started
 
