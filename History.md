@@ -1,5 +1,11 @@
 # MongoDB Ruby Driver History
 
+### [1.9.1](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.9.1%22+and+project+%3D+%22Ruby+Driver%22)
+Released: 2013-07-09
+* Documentation Fixes
+* Bugfix for connect timeout error with SSL (RUBY-639)
+* BSON::OrderedHash now allows #extract_options! (RUBY-641)
+
 ### [1.9.0](https://jira.mongodb.org/secure/IssueNavigator.jspa?reset=true&jqlQuery=fixVersion+%3D+%221.9.0%22+and+project+%3D+%22Ruby+Driver%22)
 Released: 2013-06-11
 
