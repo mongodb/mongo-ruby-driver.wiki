@@ -31,30 +31,30 @@ Before each relese to Rubygems.org, the following steps will be taken:
 
 1. All driver tests will be run on Linux, OS X, and Windows via continuous integration system.
 
-2. Update the HISTORY wiki page and document all significant commits.
+2. Update the version in VERSION and ext/cbson/version.h.
 
-3. Update the version in VERSION and ext/cbson/version.h.
+3. Commit: "RELEASE [VERSION]" `git commit -m 'RELEASE [version]'`
 
-4. Commit: "RELEASE [VERSION]" `git commit -m 'RELEASE [version]'`
+4. Tag: `git tag [version]`
 
-5. Tag: `git tag [version]`
-
-6. Copy gem-private_key.pem to repository if it hasn't been copied there already during a previous release (don't worry it's in .gitignore and won't be added to the repository in a commit).
+5. Copy gem-private_key.pem to repository if it hasn't been copied there already during a previous release (don't worry it's in .gitignore and won't be added to the repository in a commit).
 
     ```
     cp <10gen/ops>/ruby/gem-private_key.pem <mongodb/mongo-ruby-driver>
     ```
 
-7. Build gems, starting with bson and bson_ext and then mongo. Ensure that they have the correct versions. 
+6. Build gems, starting with bson and bson_ext and then mongo. Ensure that they have the correct versions. 
 
-8. Validate the signature
+7. Validate the signature
 
     ```sh
     gem cert --add /path/to/gem-public_cert.pem
     gem install foo-1.0.0.gem -P HighSecurity
     ```
 
-9. Push tags and commits to GitHub (`git push origin master`, `git push --tags`).
+8. Push tags and commits to GitHub (`git push origin master`, `git push --tags`).
+
+9. Publish the release on GitHub (include all relevant major changes in the notes)
 
 10. Build and push docs. (git: mongodb/apidocs) See README in that repo for more info.
 
