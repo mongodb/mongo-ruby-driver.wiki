@@ -15,6 +15,5 @@
 * [[GridFS]]
 
 ## Extra Info
-* [[History]]
 * [[Credits]]
 * [[Releases]]
