@@ -13,7 +13,3 @@
 ## Advanced Features
 * [[Tailable Cursors]]
 * [[GridFS]]
-
-## Extra Info
-* [[Credits]]
-* [[Releases]]
