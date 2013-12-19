@@ -215,7 +215,7 @@ coll = db.collection('test')
 # Remove all records, if any
 coll.remove
 
-# Insert three records
+# Insert five records
 coll.insert('a' => 1)
 coll.insert('a' => 2)
 coll.insert('b' => 3)
