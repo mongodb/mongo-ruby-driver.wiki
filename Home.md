@@ -2,6 +2,7 @@
 * [[Tutorial]]
 * [[Examples]]
 * [[Aggregation Framework Examples]]
+* [[Authentication Examples]]
 * [[Web Examples]]
 * [[FAQ]]
 
