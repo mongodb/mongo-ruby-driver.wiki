@@ -1,6 +1,3 @@
-Authentication Examples
-======
-
 MongoDB supports a wide variety of [authentication mechanisms](http://docs.mongodb.org/master/core/access-control/). The following examples demonstrate each of the authentication modes currently supported by the Ruby driver.
 
 For more information about configuring your MongoDB server for each of these authentication mechanisms please see MongoDB's [online documentation](http://docs.mongodb.org/master/tutorial/enable-authentication/). 
