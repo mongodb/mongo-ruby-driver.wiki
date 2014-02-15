@@ -208,6 +208,7 @@ but the performance is close for large batch sizes.
 
 The bulk write operation also permits mixing various `update` and `remove` operations using a fluent API.
 Please see the Ruby driver API docs for full details - [http://api.mongodb.org/ruby](http://api.mongodb.org/ruby).
+So you can now realize performance gains with batches not just for `insert`, but also for `update` and `remove` operations, or a mix of operation types.
 Here's a big example that illustrates the range of available expressions for operations.
 
 ```ruby
