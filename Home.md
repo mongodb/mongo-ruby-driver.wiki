@@ -1,6 +1,5 @@
 ## Basic Features
 * [[Tutorial]]
-* [[Bulk Write Operations]]
 * [[Examples]]
 * [[Aggregation Framework Examples]]
 * [[Authentication Examples]]
@@ -13,5 +12,6 @@
 * [[Write Concern]]
 
 ## Advanced Features
+* [[Bulk Write Operations]]
 * [[Tailable Cursors]]
 * [[GridFS]]
