@@ -1,10 +1,8 @@
-# Bulk Write Operations
-
 This tutorial explains how to take advantage of MongoDB's bulk write operation feature with the Ruby driver.
 Executing write operations in batches reduces the number of network round trips and increases write throughput.
 Bulk write operations are available as of MongoDB server stable release 2.6, or development release 2.5.5.
 
-## Bulk Insert How-To
+# Bulk Insert How-To
 
 The following setup is assumed for each of the following code examples.
 
@@ -33,6 +31,8 @@ The `bulk.execute` above returns the following result indicating successful inse
 ```ruby
 {"ok"=>1, "n"=>3, "nInserted"=>3}
 ```
+
+## Ordered Bulk Write Operation
 
 In an ordered bulk write operation, the database server will stop execution on the first error.
 For example, the following results in an exception.
@@ -72,6 +72,8 @@ The exception is a `Mongo::BulkWriteError` indicating that `batch item errors oc
 Result details can be found in the `result` member for the exception and indicate that one document was inserted.
 The `writeErrors` value includes the zero-base `index` that indicates where the error occurred in the sequence.
 The collection count verifies that only one document was inserted as the batch terminated on error.
+
+## Unordered Bulk Write Operation
 
 To have the database server continue even if there is an error,
 use `initialize_unordered_bulk_op` for an unordered bulk write operation.
@@ -202,7 +204,7 @@ The collection `insert` method can also take an array for batch insertion and pe
 The measurement here shows that it has less overhead than the bulk write operation,
 but the performance is close for large batch sizes.
 
-## Mixed Bulk Write Operations
+# Mixed Bulk Write Operations
 
 The bulk write operation also permits mixing various `update` and `remove` operations using a fluent API.
 Please see the Ruby driver API docs for full details - [http://api.mongodb.org/ruby](http://api.mongodb.org/ruby).
@@ -250,7 +252,7 @@ So to maximize performance, minimize requests by maximizing contiguous operation
 
 Direct support for mixed bulk write operations is planned for a future version of the MongoDB server.
 
-## Write Concern
+# Write Concern
 
 By default bulk operations are executed with the `write_concern` inherited from the collection.
 A custom write concern can be passed to the `execute` method.
