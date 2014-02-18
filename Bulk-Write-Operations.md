@@ -198,8 +198,8 @@ but is in the vicinity of diminishing returns.
 
 With this configuration, there is little difference between ordered and unordered performance.
 However with a sharded cluster,
-the unordered bulk write operation permits parallel simultaneous operations to multiple shards
-and the performance advantage can be significant.
+the unordered bulk write operation permits `mongos` to send simultaneous operations in parallel
+to multiple shards and the performance advantage can be significant.
 
 The collection `insert` method can also take an array for batch insertion and performance advantage.
 The measurement here shows that it has less overhead than the bulk write operation,
