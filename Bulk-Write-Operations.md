@@ -77,7 +77,7 @@ The collection count verifies that only one document was inserted as the batch t
 
 To have the database server continue even if there is an error,
 use `initialize_unordered_bulk_op` for an unordered bulk write operation.
-With a sharded MongoDB installation, the unordered operation permits `mongos` to simultaneously submit operations to multiple shared in parallel and the resulting performance advantage can be significant.
+With a sharded MongoDB installation, the unordered operation permits `mongos` to simultaneously submit operations to multiple shards in parallel and the resulting performance advantage can be significant.
 
 ```ruby
 begin
