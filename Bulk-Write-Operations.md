@@ -14,7 +14,7 @@ coll = mongo_client['test_db']['test_collection']
 coll.remove
 ```
 
-Here's how to do a bulk insert.
+Here's how to do an ordered bulk insert - the unordered bulk insert will be shown later.
 
 ```ruby
 bulk = coll.initialize_ordered_bulk_op
@@ -223,7 +223,7 @@ Here's a big example that illustrates the range of available expressions for ope
     bulk.find({:a => 1}).update_one({"$inc" => {:x => 1}})
     # Update all documents matching the selector
     bulk.find({:a => 2}).update({"$inc" => {:x => 2}})
-    # Replace entire document (update with whole doc replace)
+    # Replace entire document (update with whole doc replaced)
     bulk.find({:a => 3}).replace_one({:x => 3})
     # Update one document matching the selector or upsert
     bulk.find({:a => 1}).upsert.update_one({"$inc" => {:x => 1}})
@@ -242,21 +242,41 @@ Here's a big example that illustrates the range of available expressions for ope
 
 At present,
 the Ruby driver splits mixed bulk write operations into a sequence of `insert`, `update`, and `remove` requests.
-For an ordered bulk operation of the big example,
+
+```ruby
+bulk = coll.initialize_ordered_bulk_op
+big_example(bulk)
+bulk.execute
+```
+
+For the above ordered bulk operation of the big example,
 this would be a sequence of four requests -
 `insert` ops 0-4, `update` ops 5-10, `remove` ops 11-12, and `insert` op 13.
-For an unordered bulk operation,
-this would be reduced to a sequence of three requests with a single `insert` request for ops 0-4 and 13.
+
+```ruby
+bulk = coll.initialize_unordered_bulk_op
+big_example(bulk)
+bulk.execute
+```
+
+For the above unordered bulk operation of the big example,
+this would be reduced to a sequence of three requests with a single `insert` request for ops 0-4 and 13,
+a single `update` request for ops 5-10, and a single `remove` request for ops 11-12.
 In the absence of splitting due to large size,
 an unordered bulk operation will have at most three requests, one per type of operation.
-In contrast, an ordered bulk operation can only submit a request containing contiguous operations of the same type.
+In contrast,
+an ordered bulk operation can only submit a request containing contiguous operations of the same type.
 So to maximize performance, minimize requests by maximizing contiguous operations by type.
 
 # Write Concern
 
 By default bulk operations are executed with the `write_concern` inherited from the collection.
 A custom write concern can be passed to the `execute` method.
-Write concern errors, e.g. wtimeout, will be reported after all operations are attempted,
+More detail on write concern can be found
+in the MongoDB [Manual](http://docs.mongodb.org/manual/core/write-concern/) or
+in the [wiki](https://github.com/mongodb/mongo-ruby-driver/wiki/Write-Concern).
+Write concern errors, e.g. [wtimeout](http://docs.mongodb.org/manual/reference/write-concern/),
+will be reported after all operations are attempted,
 regardless of execution order.
 
 ```ruby
