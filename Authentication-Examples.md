@@ -76,7 +76,7 @@ For more information about configuring SASL PLAIN authentication in MongoDB, ple
 ssl_opts = {
   :ssl         => true,
   :ssl_verify  => true,
-  :ssl_cert    => '/path/to/client.pem'
+  :ssl_cert    => '/path/to/client.pem',
   :ssl_ca_cert => '/path/to/ca.pem'
 }
 
