@@ -44,22 +44,18 @@ For more information about configuring X.509 authentication in MongoDB, please s
 # basic X509 authentication
 ssl_opts = {
   :ssl         => true,
-  :ssl_verify  => true,
-  :ssl_cert    => '/path/to/client.pem'
+  :ssl_cert    => '/path/to/client.pem',
   :ssl_ca_cert => '/path/to/ca.pem'
 }
 
 client = Mongo::MongoClient.new('example.com', 27017, ssl_opts)
 db     = client['example']
-db.authenticate('<X509-derived-name>', nil, nil, '$external', 'MONGODB-X509')
+db.authenticate('<X509-derived-name>', nil, nil, nil, 'MONGODB-X509')
 
-# basic X509 authentication from uri
-username   = '<X509-derived-name>'
-host_port  = 'example.com:27017'
-source     = '$external'
-mechanism  = 'MONGODB-X509'
-
-uri        = "mongodb://#{username}@#{host_port}/example?authSource=#{source}&authMechanism=#{mechanism}"
+# basic X509 authentication from a uri
+# MONGODB-X509 authenticates against the $external virtual database, so you do not have to specify
+#   a database in the URI.
+uri        = "mongodb://<X509-derived-name>@example.com/?authMechanism=MONGODB-X509"
 client     = MongoClient.from_uri(uri, ssl_opts)
 ```
 
