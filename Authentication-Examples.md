@@ -90,3 +90,53 @@ mechanism  = 'PLAIN'
 uri        = "mongodb://#{username}:#{password}@#{host_port}/example?authSource=#{source}&authMechanism=#{mechanism}"
 client     = MongoClient.from_uri(uri, ssl_opts)
 ```
+
+GSSAPI (Kerberos) on JRuby
+------
+_Requires MongoDB Enterprise Edition v2.4 or greater and JRuby._
+
+MongoDB Enterprise Edition v2.4+ supports GSSAPI (Kerberos) authentication. In order to use it in the Ruby driver, you must do the following:
+
+1. Use JRuby. GSSAPI authentication is only implemented in a java extension that makes use of the java sasl package.
+
+2. Specify several system properties so that the underlying GSSAPI Java libraries can acquire a Kerberos ticket. Please see [this documentation](http://docs.mongodb.org/ecosystem/tutorial/authenticate-with-java-driver/#kerberos-authentication) for more information.
+
+3. Either provide a password OR set the 'java.security.auth.login.config' system property to a config file that references a keytab file.
+
+For more information about deploying MongoDB with Kerberos authentication, please see [this documentation](http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication/).
+
+```ruby
+# GSSAPI authentication
+client = MongoClient.new
+db     = client['example']
+db.authenticate('sally', 'secret', nil, nil, 'GSSAPI')
+
+# GSSAPI authentication from uri
+uri    = 'mongodb://mongodbuser%40EXAMPLE.COM@example.com/?authMechanism=GSSAPI' 
+client = MongoClient.from_uri(uri)
+```
+
+The default service name used by MongoDB and the Ruby driver is 'mongodb'. You can specify a custom service name with the 'gssapi_service_name' option:
+
+```ruby
+client = MongoClient.new
+db     = client['example']
+db.authenticate('sally', 'secret', nil, nil, 'GSSAPI', :gssapi_service_name => 'myservicename')
+
+# from uri
+uri    = 'mongodb://mongodbuser%40EXAMPLE.COM@example.com/?authMechanism=GSSAPI&gssapiServiceName=myservicename' 
+client = MongoClient.from_uri(uri)
+```
+
+By default, the driver won't canonicalize the hostname. You can specify that you would like it canonicalized by setting the 'canonicalize_host_name' option to true:
+
+```ruby
+client = MongoClient.new
+db     = client['example']
+db.authenticate('sally', 'secret', nil, nil, 'GSSAPI', :canonicalize_host_name => true)
+
+# from uri
+uri    = 'mongodb://mongodbuser%40EXAMPLE.COM@example.com/?authMechanism=GSSAPI&canonicalizeHostName=true' 
+client = MongoClient.from_uri(uri)
+```
+
