@@ -53,6 +53,41 @@ car_id  = @collection.save({"vehicle" => "car"})
 
 Notice that the symbol values are returned as expected, but that symbol keys are treated as strings.
 
+#### I see BSON documents with identical keys. What happened?
+
+As a rule of thumb, always use ALL symbols or ALL strings as Ruby hash keys, never a mix of the two.
+As noted above, Ruby symbols are serialized into BSON strings. You could feasibly end up in the following situation:
+
+```ruby
+record = collection.find_one({ :_id => "an_id" })
+record.update(:something_to_update => "my_original_value")
+# The record document now looks like this in Ruby: { "_id" => "an_id", :something_to_update => "my_original_value" }
+# Note that the _id is a string because the original Ruby document's symbol keys were converted to BSON strings.
+# You have a mix of symbol and string keys here (which breaks the rule of thumb).
+
+collection.update({ :_id => "an_id" }, record)
+# The record is serialized into BSON as: { "_id" => "an_id", "something_to_update" => "my_original_value"}
+# Note that the key, "something_to_update" is now a string.
+
+record = collection.find_one({ :_id => "an_id" })
+# The record document looks like this in Ruby when deserialized: { "_id" => "an_id", "something_to_update" => "my_original_value" }
+# Note that the key "something_to_update" is a string.
+
+record.update(:something_to_update => "a_more_recent_value")
+# This is allowed because the Ruby hash has a key "something_to_update" as a string and adding the symbol :something_to_update is allowed. 
+# The Ruby hash is now: { "_id" => "an_id", "something_to_update" => "my_original_value", :something_to_update => "a_more_recent_value" }
+
+collection.update({ :_id => "an_id" }, record})
+# The document gets serialized to { "_id" => "an_id", "something_to_update" => "my_original_value", "something_to_update" => "a_more_recent_value"}
+# because keys and values are just written to a buffer upon serialization. There is no validation on key uniqueness done either by the driver or MongoDB.
+```
+
+As mentioned above, make sure you use ALL symbols or ALL strings as keys in Ruby hashes being converted to BSON documents. In this particular case, another way to avoid this problem is to use update operators. Update operators have the added benefit of requiring only one trip to the server. For example:
+
+```ruby
+collection.update({ :_id => "an_id"}, { "$set" => { :something_to_update => "a_more_recent_value" } } )
+```
+
 #### Why can't I access random elements within a cursor?
 
 MongoDB cursors are designed for sequentially iterating over a result set, and all the drivers, including the Ruby driver, stick closely to this directive. Internally, a Ruby cursor fetches results in batches by running a MongoDB `getmore` operation. The results are buffered for efficient iteration on the application-side.
