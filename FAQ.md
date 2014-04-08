@@ -130,6 +130,61 @@ Because of the indeterminacy involved, the MongoDB drivers will not retry operat
 
 The drivers will reconnect on the subsequent operation.
 
+
+#### Why is the 'm' option always set when Ruby regexes are serialized to BSON regexes?
+
+You should always first consider using the BSON::Regex class over defining regexes in Ruby if you are going to save them to the database or use them in a query.
+
+Concerning deserializaton, consider setting the compile_regex option to false in case a BSON regular expression won't compile correctly to a Ruby regular expression.
+
+```ruby
+coll.find({}, :compile_regex => false)
+```
+
+With this option set to false, BSON regular expressions will be deserialized to instances of the BSON::Regex class. BSON::Regex instances define the regex and flags separately and aren't compiled, unless you call the #try_compile method on them.
+
+
+In Ruby, the ^ and $ characters ALWAYS match the start and end of a line. This is not configurable. BSON regular expressions (and many other regex implementations) do make this an option and refer to it as the MULTILINE mode ('m').
+
+Since Ruby does not allow this as an option for regular expressions, it instead uses the MULTILINE flag to mean that the dot (.) matches newlines. BSON regular expressions refer to this as the DOTALL mode ('s').
+
+
+As an example, consider the following regular expression defined in your Ruby code:
+
+```ruby
+collection.find({ name: /^Mich/ })
+```
+
+Because what BSON regular expressions consider the "m" option is always on in Ruby regular expressions, the above expression translates to:
+
+```ruby
+query: { $query: { name: /^Mich/m } }
+```
+
+If you are looking to create a BSON regular expression without the m flag, you should use the BSON::Regex class:
+
+```ruby
+collection.find({ name: BSON::Regex.new("^Mich") })
+```
+
+will correspond to the following expression on the server:
+
+```ruby
+query: { $query: { name: /^Mich/ } }
+```
+
+Additionally, be aware that defining a Ruby regular expression with the "m" option will translate to an expression with the "s" option on the server:
+
+```ruby
+collection.find({ name: /^Mich/m })
+```
+
+will become:
+
+```ruby
+query: { $query: { name: /^Mich/ms } }
+```
+
 #### I occasionally get an error saying that responses are out of order. What's happening?
 
 See (this JIRA issue)[http://jira.mongodb.org/browse/RUBY-221].
