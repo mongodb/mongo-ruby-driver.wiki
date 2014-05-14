@@ -1,6 +1,6 @@
 This tutorial explains how to take advantage of MongoDB's bulk write operation feature with the Ruby driver.
 Executing write operations in batches reduces the number of network round trips and increases write throughput.
-Bulk write operations are available as of MongoDB server stable release 2.6, or development release 2.5.5.
+Bulk write operations are available as of MongoDB server release 2.6.
 
 # Bulk Insert How-To
 
