@@ -19,6 +19,25 @@ uri    = 'mongodb://sally:secret@localhost:27017/example'
 client = MongoClient.from_uri(uri)
 ```
 
+User management with MONGODB-CR is easily handled through the driver:
+
+```ruby
+# add a new user to the db
+db.add_user('emily','password', nil, :roles => ['read'])
+
+# create a custom role, then add a user with that role
+cmd = BSON::OrderedHash.new
+cmd[:createRole] = "insertAndFind"
+cmd[:privileges] = [{ :resources => { :db => db_name, :collection => coll_name },
+                      :actions => [ "insert", "find" ] }]
+cmd[:roles] = []
+db.command(cmd)
+db.add_user('insertAndFindUser', 'password', nil, :roles => ['insertAndFind'])
+
+# remove a user from the db
+db.remove_user('mark')
+```
+
 When using MongoDB 2.4.x and the [delegated credentials](http://docs.mongodb.org/manual/reference/privilege-documents/#delegated-credentials) feature, you can log in using a separate source database with the examples below.
 
 ```ruby
