@@ -112,7 +112,7 @@ client     = MongoClient.from_uri(uri, ssl_opts)
 
 GSSAPI (Kerberos)
 ------
-_Requires MongoDB Enterprise Edition v2.4 or greater and JRuby._
+_Requires MongoDB Enterprise Edition v2.4 or greater._
 
 MongoDB Enterprise Edition v2.4+ supports GSSAPI (Kerberos) authentication. 
 
