@@ -124,7 +124,7 @@ In order to use it in the Ruby driver with **JRuby**, you must do the following:
 
 In order to use it in the Ruby driver with **MRI**, you must do the following:
 
-1. Create a ticket-granting ticket using kinit.Please see [this documentation](http://linux.die.net/man/1/kinit) for more information.
+1. Create a ticket-granting ticket using kinit. Please see [this documentation](http://linux.die.net/man/1/kinit) for more information.
 
 For more information about deploying MongoDB with Kerberos authentication, please see [this documentation](http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication/).
 
@@ -151,7 +151,9 @@ uri    = 'mongodb://mongodbuser%40EXAMPLE.COM@example.com/?authMechanism=GSSAPI&
 client = MongoClient.from_uri(uri)
 ```
 
+
 **Applies to JRuby only**
+
 By default, the driver won't canonicalize the hostname. You can specify that you would like it canonicalized by setting the 'canonicalize_host_name' option to true:
 
 ```ruby
