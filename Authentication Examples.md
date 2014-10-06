@@ -112,7 +112,18 @@ client     = MongoClient.from_uri(uri, ssl_opts)
 
 GSSAPI (Kerberos)
 ------
-_Requires MongoDB Enterprise Edition v2.4 or greater._
+_Requires MongoDB Enterprise Edition v2.4 or greater and the separate mongo_kerberos gem._
+
+To be able to use the driver with Kerberos authentication enabled, install the
+`mongo_kerberos` gem and add it instead of mongo to your application:
+
+```bash
+gem install mongo_kerberos
+```
+
+```ruby
+require 'mongo_kerberos'
+```
 
 MongoDB Enterprise Edition v2.4+ supports GSSAPI (Kerberos) authentication. 
 
